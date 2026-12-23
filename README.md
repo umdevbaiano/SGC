@@ -1,73 +1,45 @@
-# ⚜️ SGC Pro - Sistema de Gerenciamento de Clube
+# SGC Pro: Sistema de Gerenciamento de Clube
 
-> **"Não basta funcionar, tem que ser bonito, intuitivo e escalável."**
+Sistema de gestão para Clubes de Desbravadores. Começou como requisito da especialidade de Informática Programável e foi crescendo até virar duas peças separadas: uma API REST em Django e um app em Flutter.
 
-Seja bem-vindo ao repositório do **SGC Pro**. Este projeto é a evolução de um sistema de gestão para Clubes de Desbravadores. Surgiu de uma mera necessidade como requisito da especialidade de Informática Programável e transformou-se em uma solução moderna e distribuída, separando um Backend robusto (API Rest) de um Frontend fluido e nativo (Flutter).
+## Como o projeto está montado
 
------
+Além de cuidar de membros e finanças do clube, uso o SGC como laboratório de engenharia de software. Separei backend e frontend para que o mesmo app rode na web, no desktop e no celular com uma base de código só.
 
-## 🚀 A Jornada Técnica
+### Backend
 
-Este projeto não é apenas sobre gerenciar membros e finanças; é um laboratório prático de Engenharia de Software. Decidi migrar a arquitetura para **microsserviços** para garantir que o sistema possa rodar na Web, Desktop e Mobile com uma única base de código visual.
+Django com Django REST Framework. A API fica no app `core`, com rotas para cadastros (unidades, membros, fichas médicas, classes e especialidades), financeiro (transações e mensalidades) e secretaria (patrimônio, atas e autorizações de saída).
 
-### O "Cérebro" (Backend) 🧠
+O login é por token, em `/api/login/`, e o CORS está habilitado. A documentação OpenAPI é gerada pelo drf-spectacular: Swagger em `/api/docs/` e Redoc em `/api/redoc/`. No desenvolvimento o banco é SQLite; a ideia é usar PostgreSQL em produção.
 
-Construído em **Django + Django REST Framework (DRF)**.
+### Frontend
 
-  - **Arquitetura:** Modular (Apps separados para Core, Financeiro, Secretaria).
-  - **Segurança:** Autenticação via Token e controle de acesso (CORS).
-  - **Documentação:** API totalmente documentada via **Swagger/OpenAPI**.
-  - **Banco de Dados:** SQLite (Dev) preparado para PostgreSQL (Prod).
+Flutter, com um tema próprio nas cores oficiais (azul-marinho e dourado) e o padrão Repository para separar a interface dos dados. Tem animações Hero e de slide, feedback tátil e layout responsivo.
 
-### A "Cara" (Frontend) 📱
+## O que já funciona
 
-Construído em **Flutter**.
+- [x] Login pela API, com o token salvo em Shared Preferences.
+- [x] Mensagens de erro e de sucesso em snackbars.
+- [x] Dashboard com total de membros, saldo em caixa e estatísticas, com entrada animada (fade e slide).
+- [x] Barra de navegação inferior e menu lateral próprio.
+- [x] Lista de membros com rolagem infinita e busca em tempo real.
+- [x] Avatar gerado com as iniciais quando o membro não tem foto.
+- [x] Cadastro com seletor de data, dropdowns que buscam as unidades na API e validação dos campos.
+- [x] Perfil do membro com Hero Animation e abas Geral, Saúde e Histórico.
 
-  - **Design System:** Tema customizado seguindo a paleta oficial (Azul Marinho e Dourado).
-  - **Arquitetura:** Padrão **Repository** (separação limpa entre UI e Dados).
-  - **UX/UI:** Animações avançadas (Hero, Slide Transitions), feedback tátil e layouts responsivos.
+## Próximos passos
 
------
+- [ ] Telas de fluxo de caixa e gráficos do financeiro no Flutter.
+- [ ] Atas e patrimônio da secretaria pelo app.
+- [ ] Ficha médica integrada à aba Saúde.
+- [ ] Docker para subir o ambiente inteiro com um comando.
+- [ ] API na nuvem e APK para Android.
 
-## ✨ Funcionalidades Implementadas (Até Agora)
+## Como rodar
 
-### 🔐 Acesso e Segurança
+É um monorepo, então você vai precisar de dois terminais.
 
-  - [x] **Login Seguro:** Autenticação via API com persistência de Token (Shared Preferences).
-  - [x] **Feedback Visual:** Tratamento de erros amigável (Snackbars de erro/sucesso).
-
-### 📊 Dashboard Inteligente
-
-  - [x] **Resumo em Tempo Real:** Cards com total de membros, saldo em caixa e estatísticas.
-  - [x] **Animações:** Entrada fluida dos elementos (Fade + Slide).
-  - [x] **Navegação:** Barra inferior (BottomNav) e navegação lateral customizada.
-
-### 👥 Gestão de Membros
-
-  - [x] **Listagem Infinita:** Visualização de todos os membros com busca em tempo real.
-  - [x] **Avatares Inteligentes:** Geração automática de avatar com iniciais se não houver foto.
-  - [x] **Cadastro Completo:** Formulário com seletores de data, dropdowns dinâmicos (buscando Unidades da API) e validação.
-  - [x] **Perfil Detalhado:** Tela de detalhes com **Hero Animation**, abas de navegação (Geral, Saúde, Histórico) e layout limpo.
-
------
-
-## 🛠️ Próximos Passos (Roadmap)
-
-O código não para\! Aqui está o que vem por aí:
-
-  - [ ] **Módulo Financeiro:** Implementar telas de Fluxo de Caixa e Gráficos no Flutter.
-  - [ ] **Módulo de Secretaria:** Gestão de Atas e Patrimônio via App.
-  - [ ] **Ficha Médica:** Integrar a aba de saúde na tela de detalhes.
-  - [ ] **Dockerização:** Criar containers para subir todo o ambiente com um comando.
-  - [ ] **Deploy:** Colocar a API na nuvem e gerar o APK do Android.
-
------
-
-## 💻 Como Rodar o Projeto
-
-Este é um **Monorepo**. Você precisará de dois terminais.
-
-### 1\. Subindo a API (Backend)
+### 1. API (backend)
 
 ```bash
 cd backend
@@ -78,11 +50,11 @@ python manage.py migrate
 python manage.py runserver
 ```
 
-> A API estará rodando em: `http://127.0.0.1:8000/api/`
+A API sobe em `http://127.0.0.1:8000/api/`.
 
-### 2\. Subindo o App (Frontend)
+### 2. App (frontend)
 
-Certifique-se de ter o [Flutter SDK](https://flutter.dev) instalado.
+Você precisa do [Flutter SDK](https://flutter.dev) instalado.
 
 ```bash
 cd frontend
@@ -90,13 +62,12 @@ flutter pub get
 flutter run
 ```
 
------
+## Sobre
 
-## 🤝 Sobre o Desenvolvedor
+Fiz o SGC para juntar duas coisas de que gosto: o Clube de Desbravadores e o desenvolvimento de software.
 
-Desenvolvido com muito café e código por **Samuel Miranda**.
-O objetivo deste projeto é unir minha paixão pelo Clube de Desbravadores com minha carreira em desenvolvimento de software, criando algo útil, bonito e tecnicamente desafiador.
+Samuel Miranda
 
------
+## Licença
 
-*License: MIT*
+[MIT](LICENSE)
